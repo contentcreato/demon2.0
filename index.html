@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asad Gaming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F1226;
+  --band:#151937;
+  --surface:#181C3A;
+  --surface-2:#232850;
+  --line:#2A2F58;
+  --text:#F2F3FA;
+  --muted:#A3A8C8;
+  --accent:#FFB81C;
+  --display:'Chakra Petch',sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}
+h1,h2{font-family:var(--display);font-weight:700;text-transform:uppercase;margin:0;text-wrap:balance}
+h2{font-size:40px;line-height:1.1}
+
+/* notched corners */
+.notch{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 32px;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.btn-main{background:var(--accent);color:var(--bg)}
+.btn-alt{background:var(--surface-2);color:var(--text)}
+.btn-sm{min-height:44px;padding:0 22px;font-size:14px}
+.btn-lg{min-height:56px;padding:0 36px;font-size:18px}
+
+/* nav */
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+.logo svg{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.links a.link{color:var(--muted);font-weight:500;padding:12px 0}
+
+/* hero */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:64px;padding-bottom:88px}
+.hero-text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(52px,9vw,92px);line-height:.95}
+.lead{margin:0;font-size:20px;color:var(--muted);max-width:460px}
+.btn-row{display:flex;flex-wrap:wrap;gap:16px;padding-top:8px}
+.featured{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px}
+
+/* thumbnails */
+.thumb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:16/9;background:var(--surface);color:var(--muted);font-size:13px}
+.thumb.big{background:#1D2145;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.tag{position:absolute;top:16px;left:24px;padding:4px 10px;background:var(--accent);color:var(--bg);font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.play{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--accent)}
+.feat-title{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.2}
+.meta{color:var(--muted);font-size:14px}
+
+/* videos */
+#videos{padding-top:24px;padding-bottom:88px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px;padding-bottom:32px}
+.sec-head a{color:var(--accent);font-weight:600;padding:8px 0}
+.grid{display:flex;flex-wrap:wrap;gap:40px 24px}
+.card{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.card-title{font-weight:600;font-size:18px;line-height:1.3}
+
+/* about */
+#about{background:var(--band)}
+#about .wrap{display:flex;flex-wrap:wrap;gap:48px;padding-top:88px;padding-bottom:88px}
+.about-text{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.about-text p{margin:0;font-size:18px;line-height:1.6;color:var(--muted);max-width:520px}
+.about-list{flex:1 1 400px;min-width:0}
+.item{padding:24px 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.item h3{margin:0 0 6px;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+.item p{margin:0;color:var(--muted)}
+
+/* join */
+#join{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;padding-top:96px;padding-bottom:96px}
+.join-text{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.join-text h2{font-size:clamp(40px,7vw,68px);line-height:1}
+.join-text p{margin:0;font-size:18px;color:var(--muted);max-width:480px}
+
+/* footer */
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:28px;padding-bottom:48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Replace https://www.youtube.com/ below with your channel link (Find and Replace in your editor). -->
+
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#top">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 3.9 3.1l1 4.4a2.6 2.6 0 0 1-4.5 2.2L16.6 16H7.4l-1.8 1.7a2.6 2.6 0 0 1-4.5-2.2l1-4.4A4 4 0 0 1 6 8z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r="0.8"/><circle cx="17.5" cy="13" r="0.8"/></svg>
+      Asad Gaming
+    </a>
+    <div class="links">
+      <a class="link" href="#videos">Videos</a>
+      <a class="link" href="#about">About</a>
+      <a class="btn btn-main btn-sm" style="clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)" href="https://www.youtube.com/">Subscribe</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="wrap hero">
+    <div class="hero-text">
+      <div class="eyebrow">Gameplay channel on YouTube</div>
+      <h1>Asad Gaming</h1>
+      <p class="lead">Gameplay, challenges and the best moments, uploaded to YouTube. Come watch, and stay for the next one.</p>
+      <div class="btn-row">
+        <a class="btn btn-main notch" href="https://www.youtube.com/">Subscribe on YouTube</a>
+        <a class="btn btn-alt notch" href="#videos">Watch videos</a>
+      </div>
+    </div>
+
+    <a class="featured" href="https://www.youtube.com/">
+      <div class="thumb big">
+        <div class="tag">Latest video</div>
+        <div class="play"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0F1226"/></svg></div>
+      </div>
+      <div>
+        <div class="feat-title">[Your latest video title]</div>
+        <div class="meta" style="font-size:15px;margin-top:6px">[Game name] · [Upload date]</div>
+      </div>
+    </a>
+  </section>
+
+  <section id="videos" class="wrap">
+    <div class="sec-head">
+      <h2>Latest uploads</h2>
+      <a href="https://www.youtube.com/">See every video on YouTube</a>
+    </div>
+    <div class="grid">
+
+      <a class="card" href="https://www.youtube.com/">
+        <div class="thumb notch"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#A3A8C8"/></svg><span>Video thumbnail</span></div>
+        <div><div class="card-title">[Video title one]</div><div class="meta">[Game name] · [Views] views</div></div>
+      </a>
+
+      <a class="card" href="https://www.youtube.com/">
+        <div class="thumb notch"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#A3A8C8"/></svg><span>Video thumbnail</span></div>
+        <div><div class="card-title">[Video title two]</div><div class="meta">[Game name] · [Views] views</div></div>
+      </a>
+
+      <a class="card" href="https://www.youtube.com/">
+        <div class="thumb notch"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#A3A8C8"/></svg><span>Video thumbnail</span></div>
+        <div><div class="card-title">[Video title three]</div><div class="meta">[Game name] · [Views] views</div></div>
+      </a>
+
+      <a class="card" href="https://www.youtube.com/">
+        <div class="thumb notch"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#A3A8C8"/></svg><span>Video thumbnail</span></div>
+        <div><div class="card-title">[Video title four]</div><div class="meta">[Game name] · [Views] views</div></div>
+      </a>
+
+      <a class="card" href="https://www.youtube.com/">
+        <div class="thumb notch"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#A3A8C8"/></svg><span>Video thumbnail</span></div>
+        <div><div class="card-title">[Video title five]</div><div class="meta">[Game name] · [Views] views</div></div>
+      </a>
+
+      <a class="card" href="https://www.youtube.com/">
+        <div class="thumb notch"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#A3A8C8"/></svg><span>Video thumbnail</span></div>
+        <div><div class="card-title">[Video title six]</div><div class="meta">[Game name] · [Views] views</div></div>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about-text">
+        <h2>Who is behind the controller</h2>
+        <p>I am Asad. I play games, record them, and upload them to YouTube so you can watch along. [Add two lines about the games you play most and why you started the channel.]</p>
+      </div>
+      <div class="about-list">
+        <div class="item"><h3>Gameplay</h3><p>Full sessions, played start to finish.</p></div>
+        <div class="item"><h3>Challenges</h3><p>Self-made rules, and whatever goes wrong along the way.</p></div>
+        <div class="item"><h3>Highlights</h3><p>The best moments, cut short.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="wrap">
+    <div class="join-text">
+      <h2>Press subscribe to start</h2>
+      <p>New videos land on YouTube. Subscribe and turn on the bell so you do not miss one.</p>
+    </div>
+    <a class="btn btn-main btn-lg" style="clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)" href="https://www.youtube.com/">Subscribe on YouTube</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="row">
+    <div>© 2026 Asad Gaming</div>
+    <div>Business enquiries: [your email address]</div>
+  </div>
+</footer>
+
+</body>
+</html>
